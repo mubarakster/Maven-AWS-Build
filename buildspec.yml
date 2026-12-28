@@ -1,0 +1,24 @@
+
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      java: corretto17
+
+  pre_build:
+    commands:
+      - echo Starting Maven Build
+
+  build:
+    commands:
+      - echo Compiling Java Application
+      - mvn clean package
+
+  post_build:
+    commands:
+      - echo Maven Build Completed Successfully
+
+artifacts:
+  files:
+    - target/*.jar
